@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <!--Ajouter un employer-->
+    <form method="Post" action="{% url 'ajout' %}">
+        {%csrf_token%}
+        <input type="text" name="nomcomplet" placeholder="votre nomcomplet">
+        <input type="text" name="adresse" placeholder="votre adresse">
+        <input type="text" name="email" placeholder="exemple@gmail.com">
+
+        <input type="password" name="password" placeholder="votre password">
+        <input type="password" name="passwordConfig" placeholder="confirmer votre mot de passe">
+         <button type="submit">Valider</button>
+         <a href="{% url 'liste' %}">Annuler</a>
+
+
+    </form>
+    
+</body>
+</html>

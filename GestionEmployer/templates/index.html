@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+</head>
+<body>
+    <h1>Bienvenue dans l'application gestion employe</h1>
+    <a href="{% url 'ajout'%}">Ajouter un employe </a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NOMCOMPLET</th>
+                <th>ADRESSE</th>
+                <th>EMAIL</th>
+                <th>EMAIL</th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for employe in employes%}
+            <tr>
+                <td>{{employe.id}}</td>
+                <td>{{employe.nomcomplet}}</td>
+                <td>{{employe.adresse}}</td>
+                <td>{{employe.email}}</td>
+                 <td>
+                    <a href="{% url 'modifier' employe.id %}">Modifier</a>
+                            
+                    
+                    
+                    <form action="{% url 'suprimer' employe.id %}" method="Post">
+                            {%csrf_token%}
+                            <button href="{% url 'suprimer' employe.id %}" onclick="return confirm('voulez vous suprimer')">Suprimer</button>
+                    </form>
+                   </td>
+            </tr>
+            {%endfor%}
+        </tbody>
+    </table>
+</body>
+</html>

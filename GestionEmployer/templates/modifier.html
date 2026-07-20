@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+       <!--Modifier un employer-->
+       <h1>Modification</h1>
+        <form method="Post" action="{% url 'modifier' object.id %}">
+            {%csrf_token%}
+            <input type="text" name="nomcomplet" placeholder="votre nomcomplet" value="{{object.nomcomplet}}">
+            <input type="text" name="adresse" placeholder="votre adresse" value="{{object.adresse}}">
+            <input type="text" name="email" placeholder="exemple@gmail.com" value="{{object.email}}">
+
+            <input type="password" name="password" placeholder="votre password" value="{{object.password}}">
+            <input type="password" name="passwordConfig" placeholder="confirmer votre mot de passe" value="{{object.passwordConfig}}">
+            <button type="submit">valider</button>
+            <a href="{% url 'liste' %}">Annuler</a>
+
+        </form>
+</body>
+</html>
